@@ -1,6 +1,3 @@
-// import ItemsContainer from "./itemscontainer";
-// import SocialIcons from "./socialicons";
-// import { Icons } from "./menus";
 import logo from "../../assets/images/logos.png"
 
 // const currentYear = new Date().getFullYear();
@@ -12,7 +9,7 @@ const footer = () => {
       </div>
       <div className="md:max-w-[1480px] m-auto grid md:grid-cols-5 max-[780px]:grid-cols-2  gap-2 max-w-[600px]  px-3 md:px-0">
         <div className="col-span-2">
-          <img src={logo} className="h-[25px]" />
+          <img src={logo} alt="Resumate" className="h-[25px]" />
           <h3 className="text-2xl font-bold mt-10">Contact Us</h3>
           <h3 className="py-2 text-[#6D737A]">Call : +233247296728</h3>
           <h3 className="py-2 text-[#6D737A]">
@@ -91,7 +88,6 @@ const footer = () => {
             <button className="bg-gray-700 p-2 font-semibold text-white inline-flex items-center space-x-2 rounded">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                xmlns:xlink="http://www.w3.org/1999/xlink"
                 aria-hidden="true"
                 role="img"
                 className="w-5"
@@ -112,7 +108,6 @@ const footer = () => {
             <button className="bg-red-500 p-2 font-semibold text-white inline-flex items-center space-x-2 rounded">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                xmlns:xlink="http://www.w3.org/1999/xlink"
                 aria-hidden="true"
                 role="img"
                 className="w-5"
@@ -135,7 +130,6 @@ const footer = () => {
           <h3 className="text-2xl font-bold">Explore</h3>
           <ul className="py-6 text-[#6D737A]">
             <li className="py-2">Home</li>
-            <li className="py-2">About</li>
             <li className="py-2">About</li>
             <li className="py-2">Education</li>
             <li className="py-2">Blog</li>

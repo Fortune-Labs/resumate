@@ -1,27 +1,16 @@
-import { useState, useEffect } from 'react';
+import PropTypes from 'prop-types';
 import { useLocation } from 'react-router-dom';
 
-const Showhide = ({children}) => {
+const HIDDEN_ON = ['/login', '/register'];
 
-  const location= useLocation();
-  const [showNavBar, setShowNavBar] = useState(false)
-  useEffect(()=> {
-    console.log('this is the location:', location)
-    if(location.pathname === '/login'){
-        setShowNavBar(false)
-    }
-    else if (location.pathname === '/register'){
-        setShowNavBar(false)
-    }
-    else{
-        setShowNavBar(true)
-    }
-  }, [location])
+// Hides its children (the navbar) on the login and register pages.
+const Showhide = ({ children }) => {
+  const { pathname } = useLocation();
+  return <div>{!HIDDEN_ON.includes(pathname) && children}</div>;
+};
 
+Showhide.propTypes = {
+  children: PropTypes.node,
+};
 
-  return (
-    <div>{showNavBar && children}</div>
-  )
-}
-
-export default Showhide
+export default Showhide;

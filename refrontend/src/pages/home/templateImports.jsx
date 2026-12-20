@@ -13,13 +13,13 @@ import template10Image from "../../assets/images/template10.png";
 export const templates = [
   { id: 1, name: "Template1", imageUrl: template1Image },
   { id: 2, name: "Template2", imageUrl: template2Image },
-  { id: 1, name: "Template3", imageUrl: template3Image },
-  { id: 2, name: "Template4", imageUrl: template4Image },
-  { id: 1, name: "Template5", imageUrl: template5Image },
-  { id: 2, name: "Template6", imageUrl: template6Image },
-  { id: 1, name: "Template7", imageUrl: template7Image },
-  { id: 2, name: "Template8", imageUrl: template8Image },
-  { id: 1, name: "Template9", imageUrl: template9Image },
-  { id: 2, name: "Template10", imageUrl: template10Image },
+  { id: 3, name: "Template3", imageUrl: template3Image },
+  { id: 4, name: "Template4", imageUrl: template4Image },
+  { id: 5, name: "Template5", imageUrl: template5Image },
+  { id: 6, name: "Template6", imageUrl: template6Image },
+  { id: 7, name: "Template7", imageUrl: template7Image },
+  { id: 8, name: "Template8", imageUrl: template8Image },
+  { id: 9, name: "Template9", imageUrl: template9Image },
+  { id: 10, name: "Template10", imageUrl: template10Image },
   // Add more template objects here
 ];

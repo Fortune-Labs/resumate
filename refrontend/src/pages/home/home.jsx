@@ -2,7 +2,6 @@ import { Button } from "@material-tailwind/react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-// zimport { Link } from "react-router-dom";
 
 import { templates } from "./templateImports";
 import TemplateSlide from "./templateSlide";
@@ -82,7 +81,7 @@ const home = () => {
             Build your resume online in 4 simple steps.
           </h1>
           <p className="text-center  text-[#536E96] text-xl pt-6">
-            Making a resume with our resume maker is fast and easy. We'll help
+            Making a resume with our resume maker is fast and easy. We&apos;ll help
             you build a professional job application in minutes.
           </p>
           <div className="steps flex flex-wrap justify-center md:justify-between pt-8">
@@ -126,7 +125,7 @@ const home = () => {
               <div className="step-content">
                 <h3 className="font-bold text-center mt-2">Download CV</h3>
                 <p className="bg-gray-100 rounded-lg p-4 text-justify">
-                  Once you're satisfied with your CV, click the download button
+                  Once you&apos;re satisfied with your CV, click the download button
                   to save it to your device in the chosen format.
                 </p>
               </div>
@@ -147,7 +146,7 @@ const home = () => {
             Resumate Has High-Quality Resume Templates
           </h2>          
           <p className="text-center  text-[#536E96] text-xl pt-6">
-            Making a resume with our resume maker is fast and easy. We'll help
+            Making a resume with our resume maker is fast and easy. We&apos;ll help
             you build a professional job application in minutes.
           </p>
           <Slider {...settings}>

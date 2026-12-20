@@ -10,27 +10,40 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 
+import os
 from pathlib import Path
+
+from django.core.exceptions import ImproperlyConfigured
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
+# Local settings are read from rebackend/.env (see .env.example).
+load_dotenv(BASE_DIR / '.env')
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-$+vcmy*_fx)6zzc4cd*whkk5e7pxpi_2iphql^90=l0^*b-7rk'
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+def env_list(name, default=''):
+    """Read a comma-separated environment variable as a list."""
+    return [item.strip() for item in os.environ.get(name, default).split(',')
+            if item.strip()]
 
-ALLOWED_HOSTS = []
 
-CORS_ALLOWED_ORIGINS = [
-    'http://localhost',
-    'http://127.0.0.1',
-]
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
+if not SECRET_KEY:
+    raise ImproperlyConfigured(
+        'DJANGO_SECRET_KEY is not set. Copy .env.example to .env and add a key.')
+
+# Off unless explicitly enabled, so a deployment is never in debug by accident.
+DEBUG = os.environ.get('DJANGO_DEBUG', 'false').lower() == 'true'
+
+ALLOWED_HOSTS = env_list('DJANGO_ALLOWED_HOSTS')
+
+# Address of the front end. The default is the Vite development server.
+CORS_ALLOWED_ORIGINS = env_list(
+    'FRONTEND_ORIGINS', 'http://localhost:5173,http://127.0.0.1:5173')
+CSRF_TRUSTED_ORIGINS = CORS_ALLOWED_ORIGINS
 
 CORS_ALLOW_CREDENTIALS = True
 
@@ -46,7 +59,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'corsheaders',
-     'user_api.apps.UserApiConfig',
+    'user_api.apps.UserApiConfig',
 ]
 
 MIDDLEWARE = [
@@ -94,7 +107,7 @@ DATABASES = {
 ## User model
 AUTH_USER_MODEL = 'user_api.AppUser'
 
-#Set Restframework Varibale
+# REST framework
 REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': (
         'rest_framework.permissions.IsAuthenticated',
