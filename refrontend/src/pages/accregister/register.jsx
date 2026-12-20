@@ -81,7 +81,7 @@ const register = () => {
                       Create a perfect resume in 5 minutes
                     </h4>
                     <p className="text-sm">
-                    You don't have to be a professional writer to create a job-winning resume.
+                    You don&apos;t have to be a professional writer to create a job-winning resume.
                     Our resume maker has hundreds of pre-written suggestions and tips that can help you craft an outstanding resume.
                     </p>
                   </div>

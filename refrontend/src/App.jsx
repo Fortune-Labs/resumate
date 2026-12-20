@@ -38,7 +38,7 @@ function App() {
             <Route exact path='/login' element={<Login/>}/> 
             <Route exact path='/register' element={<Register/>}/> 
             <Route exact path='/dashboard' element={<Dashboard/>}/>
-            <Route path="/templatespage/:id" component={<TemplatePage/>} />
+            <Route path="/templates/:id" element={<TemplatePage/>} />
           </Routes>
         <Footer/>
       </Router>

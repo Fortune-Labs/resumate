@@ -1,5 +1,4 @@
-// eslint-disable-next-line no-unused-vars
-import React, { useState } from "react";
+import { useState } from "react";
 import { Button } from "@material-tailwind/react";
 // import { LockClosedIcon,} from "@heroicons/react/24/outline";
 // import {logo,lock, hamburgerMenu, close} from '../assets
@@ -37,7 +36,7 @@ const Navbar = () => {
 
       </div>
         <div className="md:hidden" onClick={handleClick}>
-          <img src="./svgs/hamburgerMenu.svg" />
+          <img src="/svgs/hamburgerMenu.svg" alt="Menu" />
         </div>
       </div>
       
